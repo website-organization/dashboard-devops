@@ -14,6 +14,11 @@ spec:
   failurePolicy: abort
   valuesContent: |-
     fullnameOverride: argocd
+    configs:
+      params:
+        server.insecure: true
+      cm:
+        url: https://argocd.bievjucs-websites.de
     global:
       image:
         tag: v3.5.6
