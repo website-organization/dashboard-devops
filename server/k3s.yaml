@@ -1,0 +1,10 @@
+node-name: dashboard-01
+node-ip: 31.70.152.194
+advertise-address: 31.70.152.194
+tls-san:
+  - 31.70.152.194
+write-kubeconfig-mode: "0600"
+selinux: true
+secrets-encryption: true
+node-label:
+  - website-storage=true
