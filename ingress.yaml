@@ -8,9 +8,9 @@ metadata:
 spec:
   ingressClassName: traefik
   tls:
-    - hosts: [admin.secret-webdesign.de, freelancer.secret-webdesign.de, kunden.secret-webdesign.de]
+    - hosts: [admin.bievjucs-websites.de, freelancer.bievjucs-websites.de, kunden.bievjucs-websites.de]
   rules:
-    - host: admin.secret-webdesign.de
+    - host: admin.bievjucs-websites.de
       http:
         paths:
           - path: /api
@@ -19,7 +19,7 @@ spec:
           - path: /
             pathType: Prefix
             backend: {service: {name: admin, port: {number: 8080}}}
-    - host: freelancer.secret-webdesign.de
+    - host: freelancer.bievjucs-websites.de
       http:
         paths:
           - path: /api
@@ -28,7 +28,7 @@ spec:
           - path: /
             pathType: Prefix
             backend: {service: {name: freelancer, port: {number: 8080}}}
-    - host: kunden.secret-webdesign.de
+    - host: kunden.bievjucs-websites.de
       http:
         paths:
           - path: /
