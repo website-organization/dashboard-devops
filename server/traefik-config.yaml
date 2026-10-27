@@ -7,6 +7,19 @@ spec:
   valuesContent: |-
     deployment:
       replicas: 1
+    env:
+      - name: EURODNS_APP_ID
+        valueFrom:
+          secretKeyRef:
+            name: eurodns-acme
+            key: EURODNS_APP_ID
+      - name: EURODNS_API_KEY
+        valueFrom:
+          secretKeyRef:
+            name: eurodns-acme
+            key: EURODNS_API_KEY
+      - name: EURODNS_PROPAGATION_TIMEOUT
+        value: "600"
     updateStrategy:
       type: Recreate
       rollingUpdate: null
@@ -29,3 +42,11 @@ spec:
           storage: /data/acme.json
           httpChallenge:
             entryPoint: web
+      le-dns:
+        acme:
+          storage: /data/acme-dns.json
+          dnsChallenge:
+            provider: eurodns
+            resolvers:
+              - "1.1.1.1:53"
+              - "8.8.8.8:53"
