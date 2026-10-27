@@ -10,6 +10,8 @@ spec:
     metadata:
       labels: {app: flask}
     spec:
+      nodeSelector:
+        website-storage: "true"
       securityContext:
         runAsNonRoot: true
         runAsUser: 10001
@@ -38,6 +40,11 @@ spec:
             - {name: INITIAL_ADMIN_BOOTSTRAP, value: "false"}
             - {name: COOKIE_SECURE, value: "true"}
             - {name: WORKER_ENABLED, value: "true"}
+            - {name: WEBSITE_RUNNER_DIRECTORY, value: /tmp/website-runner}
+            - {name: WEBSITE_REPOSITORY_URL, value: "https://github.com/website-organization/bievjucs-websites.git"}
+            - {name: WEBSITE_GIT_CREDENTIAL_FILE, value: /var/lib/website-runner/git/credentials.json}
+            - {name: CODEX_HOME, value: /var/lib/website-runner/codex}
+            - {name: CODEX_BINARY, value: /opt/runner/bin/codex}
           readinessProbe:
             httpGet: {path: /api/health, port: 5000}
             initialDelaySeconds: 3
@@ -53,6 +60,12 @@ spec:
             capabilities: {drop: ["ALL"]}
           volumeMounts:
             - {name: temporary, mountPath: /tmp}
+            - {name: runner-git, mountPath: /var/lib/website-runner/git, readOnly: true}
+            - {name: runner-authentication, mountPath: /var/lib/website-runner/codex}
       volumes:
         - name: temporary
-          emptyDir: {}
+          emptyDir: {sizeLimit: 2Gi}
+        - name: runner-git
+          hostPath: {path: /srv/website-project/dashboard-runner/git, type: Directory}
+        - name: runner-authentication
+          hostPath: {path: /srv/website-project/dashboard-runner/codex, type: Directory}
