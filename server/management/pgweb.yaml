@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pgweb
+  namespace: website-dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pgweb
+  template:
+    metadata:
+      labels:
+        app: pgweb
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: pgweb
+          image: sosedoff/pgweb:0.17.0@sha256:a5256d416e2e8b92d69a4459058e3eca33a9f075d8325491644411d0bc3bd70b
+          args:
+            - --skip-open
+            - --lock-session
+            - --no-ssh
+            - --query-timeout=30
+          env:
+            - name: PGWEB_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: flask-master
+                  key: PGWEB_DATABASE_URL
+            - name: PGWEB_AUTH_USER
+              valueFrom:
+                secretKeyRef:
+                  name: flask-master
+                  key: PGWEB_AUTH_USER
+            - name: PGWEB_AUTH_PASS
+              valueFrom:
+                secretKeyRef:
+                  name: flask-master
+                  key: PGWEB_AUTH_PASS
+          ports:
+            - name: http
+              containerPort: 8081
+          readinessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: temporary
+              mountPath: /tmp
+      volumes:
+        - name: temporary
+          emptyDir:
+            sizeLimit: 16Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pgweb
+  namespace: website-dashboard
+spec:
+  type: ClusterIP
+  selector:
+    app: pgweb
+  ports:
+    - name: http
+      port: 8081
+      targetPort: http

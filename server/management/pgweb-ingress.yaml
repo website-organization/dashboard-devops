@@ -1,0 +1,16 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: pgweb
+  namespace: website-dashboard
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`pgweb.bievjucs-websites.de`)
+      services:
+        - name: pgweb
+          port: 8081
+  tls:
+    certResolver: le
