@@ -1,0 +1,39 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: argocd
+  namespace: kube-system
+spec:
+  repo: https://argoproj.github.io/argo-helm
+  chart: argo-cd
+  version: 10.11.6
+  targetNamespace: argocd
+  createNamespace: true
+  backOffLimit: 3
+  timeout: 600s
+  failurePolicy: abort
+  valuesContent: |-
+    fullnameOverride: argocd
+    global:
+      image:
+        tag: v3.5.6
+    dex:
+      enabled: false
+    applicationSet:
+      replicas: 0
+    notifications:
+      enabled: false
+    server:
+      replicas: 1
+      service:
+        type: ClusterIP
+      ingress:
+        enabled: false
+    repoServer:
+      replicas: 1
+    controller:
+      replicas: 1
+    redis-ha:
+      enabled: false
+    redis:
+      enabled: true
