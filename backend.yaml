@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: flask}
+  template:
+    metadata:
+      labels: {app: flask}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+      initContainers:
+        - name: migrate
+          image: ghcr.io/website-organization/dashboard-backend:bootstrap
+          command: ["alembic", "upgrade", "head"]
+          envFrom:
+            - secretRef: {name: flask-master}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: temporary, mountPath: /tmp}
+      containers:
+        - name: flask
+          image: ghcr.io/website-organization/dashboard-backend:bootstrap
+          ports:
+            - {containerPort: 5000}
+          envFrom:
+            - secretRef: {name: flask-master}
+          env:
+            - {name: INITIAL_ADMIN_BOOTSTRAP, value: "false"}
+            - {name: COOKIE_SECURE, value: "true"}
+            - {name: WORKER_ENABLED, value: "true"}
+          readinessProbe:
+            httpGet: {path: /api/health, port: 5000}
+            initialDelaySeconds: 3
+          livenessProbe:
+            tcpSocket: {port: 5000}
+            initialDelaySeconds: 20
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: "2", memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: temporary, mountPath: /tmp}
+      volumes:
+        - name: temporary
+          emptyDir: {}

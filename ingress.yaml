@@ -1,0 +1,36 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: dashboard
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls.certresolver: le
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [admin.secret-webdesign.de, freelancer.secret-webdesign.de, kunden.secret-webdesign.de]
+  rules:
+    - host: admin.secret-webdesign.de
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend: {service: {name: flask, port: {number: 5000}}}
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: admin, port: {number: 8080}}}
+    - host: freelancer.secret-webdesign.de
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend: {service: {name: flask, port: {number: 5000}}}
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: freelancer, port: {number: 8080}}}
+    - host: kunden.secret-webdesign.de
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: flask, port: {number: 5000}}}
