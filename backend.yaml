@@ -44,6 +44,8 @@ spec:
             - {name: GMAIL_CREDENTIALS_FILE, value: /var/run/dashboard-integrations/gmail.json}
             - {name: WEBSITE_RUNNER_DIRECTORY, value: /tmp/website-runner}
             - {name: WEBSITE_STORAGE_DIRECTORY, value: /var/lib/website-previews}
+            - {name: WEBSITE_PRODUCTION_STORAGE_DIRECTORY, value: /var/lib/website-hosting/content/production-websites}
+            - {name: WEBSITE_ARTIFACT_EXPORT_DIRECTORY, value: /var/lib/website-artifacts}
             - {name: WEBSITE_DOMAIN_STATUS_DIRECTORY, value: /var/lib/website-hosting/content/domain-status}
             - {name: WEBSITE_DOMAIN_RECEIPT_UID, value: "994"}
             - {name: WEBSITE_PUBLIC_IPV4, value: "213.165.93.96"}
@@ -69,6 +71,7 @@ spec:
             - {name: runner-git, mountPath: /var/lib/website-runner/git, readOnly: true}
             - {name: runner-authentication, mountPath: /var/lib/website-runner/codex}
             - {name: website-previews, mountPath: /var/lib/website-previews, readOnly: true}
+            - {name: website-artifacts, mountPath: /var/lib/website-artifacts}
             - name: website-hosting
               mountPath: /var/lib/website-hosting
               readOnly: true
@@ -84,6 +87,8 @@ spec:
           hostPath: {path: /srv/website-project/dashboard-runner/codex, type: Directory}
         - name: website-previews
           hostPath: {path: /srv/website-project/websites, type: Directory}
+        - name: website-artifacts
+          hostPath: {path: /srv/website-project/production-export/artifacts, type: Directory}
         - name: website-hosting
           hostPath: {path: /srv/website-project/remote-hosting, type: Directory}
         - name: integration-configuration
