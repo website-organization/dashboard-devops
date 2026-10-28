@@ -41,6 +41,7 @@ spec:
             - {name: INITIAL_ADMIN_BOOTSTRAP, value: "false"}
             - {name: COOKIE_SECURE, value: "true"}
             - {name: WORKER_ENABLED, value: "true"}
+            - {name: GMAIL_CREDENTIALS_FILE, value: /var/run/dashboard-integrations/gmail.json}
             - {name: WEBSITE_RUNNER_DIRECTORY, value: /tmp/website-runner}
             - {name: WEBSITE_STORAGE_DIRECTORY, value: /var/lib/website-publications}
             - {name: WEBSITE_DOMAIN_STATUS_DIRECTORY, value: /var/lib/website-domain-status}
