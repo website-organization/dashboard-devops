@@ -11,8 +11,8 @@ resources:
   - nginx.yaml
 images:
   - name: ghcr.io/website-organization/dashboard-backend
-    newTag: sha-a671dd1329d4dacc5220f91ffb000a9fa88f4784
+    newTag: sha-a3c8ab037ff4e4fc7bd2d734dd07f2f60a85069e
   - name: ghcr.io/website-organization/dashboard-admin
-    newTag: sha-a671dd1329d4dacc5220f91ffb000a9fa88f4784
+    newTag: sha-a3c8ab037ff4e4fc7bd2d734dd07f2f60a85069e
   - name: ghcr.io/website-organization/dashboard-freelancer
-    newTag: sha-a671dd1329d4dacc5220f91ffb000a9fa88f4784
+    newTag: sha-a3c8ab037ff4e4fc7bd2d734dd07f2f60a85069e
