@@ -43,9 +43,10 @@ spec:
             - {name: WORKER_ENABLED, value: "true"}
             - {name: GMAIL_CREDENTIALS_FILE, value: /var/run/dashboard-integrations/gmail.json}
             - {name: WEBSITE_RUNNER_DIRECTORY, value: /tmp/website-runner}
-            - {name: WEBSITE_STORAGE_DIRECTORY, value: /var/lib/website-publications}
-            - {name: WEBSITE_DOMAIN_STATUS_DIRECTORY, value: /var/lib/website-domain-status}
+            - {name: WEBSITE_STORAGE_DIRECTORY, value: /var/lib/website-hosting/content/websites}
+            - {name: WEBSITE_DOMAIN_STATUS_DIRECTORY, value: /var/lib/website-hosting/content/domain-status}
             - {name: WEBSITE_DOMAIN_RECEIPT_UID, value: "994"}
+            - {name: WEBSITE_PUBLIC_IPV4, value: "213.165.93.96"}
             - {name: WEBSITE_REPOSITORY_URL, value: "https://github.com/website-organization/bievjucs-websites.git"}
             - {name: WEBSITE_GIT_CREDENTIAL_FILE, value: /var/lib/website-runner/git/credentials.json}
             - {name: CODEX_HOME, value: /var/lib/website-runner/codex}
@@ -67,8 +68,10 @@ spec:
             - {name: temporary, mountPath: /tmp}
             - {name: runner-git, mountPath: /var/lib/website-runner/git, readOnly: true}
             - {name: runner-authentication, mountPath: /var/lib/website-runner/codex}
-            - {name: website-publications, mountPath: /var/lib/website-publications, readOnly: true}
-            - {name: domain-deployment-status, mountPath: /var/lib/website-domain-status, readOnly: true}
+            - name: website-hosting
+              mountPath: /var/lib/website-hosting
+              readOnly: true
+              mountPropagation: HostToContainer
             - {name: integration-configuration, mountPath: /var/run/dashboard-integrations, readOnly: true}
             - {name: banking-configuration, mountPath: /var/lib/dashboard-banking}
       volumes:
@@ -78,10 +81,8 @@ spec:
           hostPath: {path: /srv/website-project/dashboard-runner/git, type: Directory}
         - name: runner-authentication
           hostPath: {path: /srv/website-project/dashboard-runner/codex, type: Directory}
-        - name: website-publications
-          hostPath: {path: /srv/website-project/websites, type: Directory}
-        - name: domain-deployment-status
-          hostPath: {path: /srv/website-project/domain-status, type: Directory}
+        - name: website-hosting
+          hostPath: {path: /srv/website-project/remote-hosting, type: Directory}
         - name: integration-configuration
           secret:
             secretName: flask-master

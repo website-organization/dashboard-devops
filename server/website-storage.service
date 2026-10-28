@@ -1,0 +1,21 @@
+[Unit]
+Description=Read-only encrypted access to customer website publications and domain receipts
+After=network-online.target
+Wants=network-online.target
+Before=k3s.service
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/umount -l /srv/website-project/remote-hosting/content
+ExecStart=/usr/bin/sshfs -f website-hosting:/ /srv/website-project/remote-hosting/content -F /etc/website-hosting/ssh_config \
+    -o ro,allow_other,default_permissions,uid=994,gid=10001,nodev,nosuid,noexec \
+    -o dir_cache=no,attr_timeout=0,entry_timeout=0,negative_timeout=0,direct_io \
+    -o context=system_u:object_r:container_file_t:s0
+ExecStartPost=/usr/bin/timeout 20 /usr/bin/bash /usr/local/libexec/website-storage-ready.sh
+ExecStopPost=-/usr/bin/umount -l /srv/website-project/remote-hosting/content
+Restart=always
+RestartSec=5s
+TimeoutStopSec=15s
+
+[Install]
+WantedBy=multi-user.target
