@@ -45,6 +45,9 @@ spec:
             - {name: WEBSITE_RUNNER_DIRECTORY, value: /tmp/website-runner}
             - {name: WEBSITE_STORAGE_DIRECTORY, value: /var/lib/website-previews}
             - {name: WEBSITE_PRODUCTION_STORAGE_DIRECTORY, value: /var/lib/website-hosting/content/production-websites}
+            - {name: WEBSITE_HOSTING_DIRECTORY, value: /var/lib/website-hosting}
+            - {name: WEBSITE_PREVIEW_METRICS_FILE, value: /var/lib/hosting-metrics/status.json}
+            - {name: WEBSITE_PREVIEW_METRICS_UID, value: "0"}
             - {name: WEBSITE_ARTIFACT_EXPORT_DIRECTORY, value: /var/lib/website-artifacts}
             - {name: WEBSITE_DOMAIN_STATUS_DIRECTORY, value: /var/lib/website-hosting/content/domain-status}
             - {name: WEBSITE_DOMAIN_RECEIPT_UID, value: "994"}
@@ -72,6 +75,7 @@ spec:
             - {name: runner-authentication, mountPath: /var/lib/website-runner/codex}
             - {name: website-previews, mountPath: /var/lib/website-previews, readOnly: true}
             - {name: website-artifacts, mountPath: /var/lib/website-artifacts}
+            - {name: hosting-metrics, mountPath: /var/lib/hosting-metrics, readOnly: true}
             - name: website-hosting
               mountPath: /var/lib/website-hosting
               readOnly: true
@@ -89,6 +93,8 @@ spec:
           hostPath: {path: /srv/website-project/websites, type: Directory}
         - name: website-artifacts
           hostPath: {path: /srv/website-project/production-export/artifacts, type: Directory}
+        - name: hosting-metrics
+          hostPath: {path: /srv/website-project/hosting-metrics, type: Directory}
         - name: website-hosting
           hostPath: {path: /srv/website-project/remote-hosting, type: Directory}
         - name: integration-configuration
