@@ -65,6 +65,7 @@ spec:
             - {name: runner-authentication, mountPath: /var/lib/website-runner/codex}
             - {name: website-publications, mountPath: /var/lib/website-publications, readOnly: true}
             - {name: integration-configuration, mountPath: /var/run/dashboard-integrations, readOnly: true}
+            - {name: banking-configuration, mountPath: /var/lib/dashboard-banking}
       volumes:
         - name: temporary
           emptyDir: {sizeLimit: 2Gi}
@@ -82,3 +83,6 @@ spec:
             items:
               - {key: GMAIL_CREDENTIALS_JSON, path: gmail.json}
               - {key: BILLING_PROFILE_JSON, path: billing-profile.json}
+              - {key: BANK_CONFIG_JSON, path: banking.json}
+        - name: banking-configuration
+          hostPath: {path: /srv/website-project/dashboard-banking, type: Directory}
