@@ -64,6 +64,7 @@ spec:
             - {name: runner-git, mountPath: /var/lib/website-runner/git, readOnly: true}
             - {name: runner-authentication, mountPath: /var/lib/website-runner/codex}
             - {name: website-publications, mountPath: /var/lib/website-publications, readOnly: true}
+            - {name: integration-configuration, mountPath: /var/run/dashboard-integrations, readOnly: true}
       volumes:
         - name: temporary
           emptyDir: {sizeLimit: 2Gi}
@@ -73,3 +74,11 @@ spec:
           hostPath: {path: /srv/website-project/dashboard-runner/codex, type: Directory}
         - name: website-publications
           hostPath: {path: /srv/website-project/websites, type: Directory}
+        - name: integration-configuration
+          secret:
+            secretName: flask-master
+            defaultMode: 0440
+            optional: true
+            items:
+              - {key: GMAIL_CREDENTIALS_JSON, path: gmail.json}
+              - {key: BILLING_PROFILE_JSON, path: billing-profile.json}
