@@ -89,7 +89,6 @@ spec:
             optional: true
             items:
               - {key: GMAIL_CREDENTIALS_JSON, path: gmail.json}
-              - {key: BILLING_PROFILE_JSON, path: billing-profile.json}
               - {key: BANK_CONFIG_JSON, path: banking.json}
         - name: banking-configuration
           hostPath: {path: /srv/website-project/dashboard-banking, type: Directory}
