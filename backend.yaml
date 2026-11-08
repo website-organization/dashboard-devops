@@ -82,6 +82,7 @@ spec:
               mountPropagation: HostToContainer
             - {name: integration-configuration, mountPath: /var/run/dashboard-integrations, readOnly: true}
             - {name: banking-configuration, mountPath: /var/lib/dashboard-banking}
+            - {name: banking-configuration, mountPath: /home/dashboard/.aqbanking, subPath: aqbanking}
       volumes:
         - name: temporary
           emptyDir: {sizeLimit: 2Gi}
