@@ -54,6 +54,9 @@ spec:
             - {name: WEBSITE_PUBLIC_IPV4, value: "213.165.93.96"}
             - {name: WEBSITE_REPOSITORY_URL, value: "https://github.com/website-organization/bievjucs-websites.git"}
             - {name: WEBSITE_GIT_CREDENTIAL_FILE, value: /var/lib/website-runner/git/credentials.json}
+            - {name: WEBSITE_PUBLISH_HOST, value: "31.70.152.194"}
+            - {name: WEBSITE_PUBLISH_KEY_FILE, value: /var/lib/website-runner/publisher/identity}
+            - {name: WEBSITE_PUBLISH_HOSTS_FILE, value: /var/lib/website-runner/publisher/known_hosts}
             - {name: CODEX_HOME, value: /var/lib/website-runner/codex}
             - {name: CODEX_BINARY, value: /opt/runner/bin/codex}
           readinessProbe:
@@ -72,6 +75,7 @@ spec:
           volumeMounts:
             - {name: temporary, mountPath: /tmp}
             - {name: runner-git, mountPath: /var/lib/website-runner/git, readOnly: true}
+            - {name: runner-publisher, mountPath: /var/lib/website-runner/publisher, readOnly: true}
             - {name: runner-authentication, mountPath: /var/lib/website-runner/codex}
             - {name: website-previews, mountPath: /var/lib/website-previews, readOnly: true}
             - {name: website-artifacts, mountPath: /var/lib/website-artifacts}
@@ -90,6 +94,8 @@ spec:
           hostPath: {path: /srv/website-project/dashboard-runner/git, type: Directory}
         - name: runner-authentication
           hostPath: {path: /srv/website-project/dashboard-runner/codex, type: Directory}
+        - name: runner-publisher
+          hostPath: {path: /srv/website-project/dashboard-runner/publisher, type: Directory}
         - name: website-previews
           hostPath: {path: /srv/website-project/websites, type: Directory}
         - name: website-artifacts
