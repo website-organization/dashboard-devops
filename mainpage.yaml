@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mainpage
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls.certresolver: le
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [bievjucs-websites.de, www.bievjucs-websites.de]
+  rules:
+    - host: bievjucs-websites.de
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: flask, port: {number: 5000}}}
+    - host: www.bievjucs-websites.de
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend: {service: {name: flask, port: {number: 5000}}}
