@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-browser
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: mock-browser}
+  template:
+    metadata:
+      labels: {app: mock-browser}
+    spec:
+      automountServiceAccountToken: false
+      nodeSelector: {website-storage: "true"}
+      securityContext:
+        runAsUser: 10002
+        runAsGroup: 10001
+        runAsNonRoot: true
+      containers:
+        - name: mock-browser
+          image: ghcr.io/website-organization/dashboard-backend:bootstrap
+          command: [/usr/bin/tini, "--", node, /application/browser/main.js]
+          env:
+            - {name: HOME, value: /tmp}
+            - {name: MOCK_BROWSER_REQUESTS, value: /run/mock-browser/requests/jobs}
+            - {name: MOCK_BROWSER_RESPONSES, value: /run/mock-browser/responses/jobs}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+            seccompProfile: {type: Localhost, localhostProfile: website-project/mock-browser.json}
+          resources:
+            requests: {cpu: 25m, memory: 96Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          startupProbe:
+            exec: {command: [test, -f, /run/mock-browser/responses/jobs/.ready]}
+            periodSeconds: 3
+            failureThreshold: 30
+          readinessProbe:
+            exec: {command: [test, -f, /run/mock-browser/responses/jobs/.ready]}
+            periodSeconds: 10
+          volumeMounts:
+            - {name: mock-requests, mountPath: /run/mock-browser/requests, readOnly: true}
+            - {name: mock-responses, mountPath: /run/mock-browser/responses}
+            - {name: mock-temporary, mountPath: /tmp}
+            - {name: mock-shared-memory, mountPath: /dev/shm}
+      volumes:
+        - name: mock-requests
+          hostPath: {path: /srv/website-project/mock-browser/requests, type: Directory}
+        - name: mock-responses
+          hostPath: {path: /srv/website-project/mock-browser/responses, type: Directory}
+        - name: mock-temporary
+          emptyDir: {sizeLimit: 256Mi}
+        - name: mock-shared-memory
+          emptyDir: {medium: Memory, sizeLimit: 128Mi}
