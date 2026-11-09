@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask
+spec:
+  template:
+    spec:
+      containers:
+        - name: flask
+          env:
+            - {name: MOCK_BROWSER_REQUESTS, value: /run/mock-browser/requests/jobs}
+            - {name: MOCK_BROWSER_RESPONSES, value: /run/mock-browser/responses/jobs}
+          volumeMounts:
+            - {name: mock-requests, mountPath: /run/mock-browser/requests}
+            - {name: mock-responses, mountPath: /run/mock-browser/responses, readOnly: true}
+      volumes:
+        - name: mock-requests
+          hostPath: {path: /srv/website-project/mock-browser/requests, type: Directory}
+        - name: mock-responses
+          hostPath: {path: /srv/website-project/mock-browser/responses, type: Directory}
