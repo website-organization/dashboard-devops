@@ -8,6 +8,7 @@ resources:
   - freelancer.yaml
   - services.yaml
   - ingress.yaml
+  - mainpage.yaml
   - nginx.yaml
   - server/mock-browser/deployment.yaml
   - server/mock-browser/network.yaml
