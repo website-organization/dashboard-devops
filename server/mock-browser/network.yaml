@@ -17,6 +17,13 @@ spec:
         - {protocol: UDP, port: 53}
         - {protocol: TCP, port: 53}
     - to:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: kube-system}
+          podSelector:
+            matchLabels: {app.kubernetes.io/name: traefik}
+      ports:
+        - {protocol: TCP, port: 8443}
+    - to:
         - ipBlock: {cidr: 31.70.152.194/32}
         - ipBlock: {cidr: 213.165.93.96/32}
       ports:
