@@ -32,7 +32,7 @@ spec:
             seccompProfile: {type: Localhost, localhostProfile: website-project/mock-browser.json}
           resources:
             requests: {cpu: 25m, memory: 96Mi}
-            limits: {cpu: 500m, memory: 384Mi}
+            limits: {cpu: "1", memory: 768Mi}
           startupProbe:
             exec: {command: [test, -f, /run/mock-browser/responses/jobs/.ready]}
             periodSeconds: 3
