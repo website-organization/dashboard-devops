@@ -16,8 +16,8 @@ patches:
   - path: server/mock-browser/backend-patch.yaml
 images:
   - name: ghcr.io/website-organization/dashboard-backend
-    newTag: sha-83b88fbe723d1fcba325ee0df22c5487b67f039c
+    newTag: sha-43cde1b20b2f7d36a93be89342d318bac7b667ad
   - name: ghcr.io/website-organization/dashboard-admin
-    newTag: sha-83b88fbe723d1fcba325ee0df22c5487b67f039c
+    newTag: sha-43cde1b20b2f7d36a93be89342d318bac7b667ad
   - name: ghcr.io/website-organization/dashboard-freelancer
-    newTag: sha-83b88fbe723d1fcba325ee0df22c5487b67f039c
+    newTag: sha-43cde1b20b2f7d36a93be89342d318bac7b667ad
