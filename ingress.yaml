@@ -13,6 +13,9 @@ spec:
     - host: admin.bievjucs-websites.de
       http:
         paths:
+          - path: /api/live
+            pathType: Exact
+            backend: {service: {name: flask, port: {number: 5001}}}
           - path: /api
             pathType: Prefix
             backend: {service: {name: flask, port: {number: 5000}}}
@@ -22,6 +25,9 @@ spec:
     - host: freelancer.bievjucs-websites.de
       http:
         paths:
+          - path: /api/live
+            pathType: Exact
+            backend: {service: {name: flask, port: {number: 5001}}}
           - path: /api
             pathType: Prefix
             backend: {service: {name: flask, port: {number: 5000}}}
@@ -31,6 +37,9 @@ spec:
     - host: kunden.bievjucs-websites.de
       http:
         paths:
+          - path: /api/live
+            pathType: Exact
+            backend: {service: {name: flask, port: {number: 5001}}}
           - path: /
             pathType: Prefix
             backend: {service: {name: flask, port: {number: 5000}}}
