@@ -35,6 +35,7 @@ spec:
           image: ghcr.io/website-organization/dashboard-backend:bootstrap
           ports:
             - {containerPort: 5000}
+            - {containerPort: 5001}
           envFrom:
             - secretRef: {name: flask-master}
           env:

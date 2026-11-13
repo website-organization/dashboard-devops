@@ -5,7 +5,8 @@ metadata:
 spec:
   selector: {app: flask}
   ports:
-    - {port: 5000, targetPort: 5000}
+    - {name: api, port: 5000, targetPort: 5000}
+    - {name: events, port: 5001, targetPort: 5001}
 ---
 apiVersion: v1
 kind: Service
