@@ -43,7 +43,7 @@ spec:
             - {name: COOKIE_SECURE, value: "true"}
             - {name: WORKER_ENABLED, value: "true"}
             - {name: GMAIL_CREDENTIALS_FILE, value: /var/run/dashboard-integrations/gmail.json}
-            - {name: WEBSITE_RUNNER_DIRECTORY, value: /tmp/website-runner}
+            - {name: WEBSITE_RUNNER_DIRECTORY, value: /var/lib/website-runner/workspaces}
             - {name: WEBSITE_STORAGE_DIRECTORY, value: /var/lib/website-previews}
             - {name: WEBSITE_PRODUCTION_STORAGE_DIRECTORY, value: /var/lib/website-hosting/content/production-websites}
             - {name: WEBSITE_HOSTING_DIRECTORY, value: /var/lib/website-hosting}
@@ -75,6 +75,7 @@ spec:
             capabilities: {drop: ["ALL"]}
           volumeMounts:
             - {name: temporary, mountPath: /tmp}
+            - {name: runner-workspaces, mountPath: /var/lib/website-runner/workspaces}
             - {name: runner-git, mountPath: /var/lib/website-runner/git, readOnly: true}
             - {name: runner-publisher, mountPath: /var/lib/website-runner/publisher, readOnly: true}
             - {name: runner-authentication, mountPath: /var/lib/website-runner/codex}
@@ -89,6 +90,8 @@ spec:
             - {name: banking-configuration, mountPath: /var/lib/dashboard-banking}
             - {name: banking-configuration, mountPath: /home/dashboard/.aqbanking, subPath: aqbanking}
       volumes:
+        - name: runner-workspaces
+          hostPath: {path: /srv/website-project/dashboard-runner/workspaces, type: Directory}
         - name: temporary
           emptyDir: {sizeLimit: 2Gi}
         - name: runner-git
